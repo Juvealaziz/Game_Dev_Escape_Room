@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#202733">
+
+  <title>Museum Escape 3D</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "chess.js": "https://cdn.jsdelivr.net/npm/chess.js@1.0.0/+esm"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- =================================
+       ROTATE SCREEN MOBILE
+  ================================== -->
+  <div id="rotate-screen">
+
+    <div class="rotate-content">
+
+      <div class="rotate-icon">📱</div>
+
+      <h2>Putar Perangkatmu</h2>
+
+      <p>
+        Museum Escape 3D lebih nyaman dimainkan
+        dalam posisi horizontal.
+      </p>
+
+      <div class="rotate-animation">↻</div>
+
+      <small>
+        Silakan putar HP kamu untuk melanjutkan
+      </small>
+
+    </div>
+
+  </div>
+
+
+  <!-- =================================
+       AREA GAME 3D
+  ================================== -->
+  <div id="game"></div>
+
+
+  <!-- =================================
+       HUD
+  ================================== -->
+  <div id="hud">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+      <!-- INFORMASI PERMAINAN -->
+      <section class="panel">
+
+        <strong class="brand">
+          MUSEUM ESCAPE
+        </strong>
+
+        <div id="objective">
+          Selesaikan 4 permainan untuk mendapatkan kode pintu.
+        </div>
+
+        <!-- PROGRES MINI-GAME -->
+        <div id="count">
+          0/4
+        </div>
+
+      </section>
+
+
+      <!-- INFORMASI ARTEFAK -->
+      <section class="panel">
+
+        🎒 Artefak:
+        <span id="artifact-count">0/3</span>
+
+      </section>
+
+    </header>
+
+
+    <!-- CROSSHAIR -->
+    <div id="crosshair"></div>
+
+
+    <!-- INTERACTION PROMPT -->
+    <div id="prompt" class="panel">
+      Tekan E untuk berinteraksi
+    </div>
+
+
+    <!-- =================================
+         CONTROL HELP PC
+    ================================== -->
+    <div id="help" class="panel">
+
+      <strong>Kontrol PC</strong><br>
+
+      W A S D : Bergerak<br>
+      Mouse : Melihat<br>
+      E : Interaksi<br>
+      ESC : Lepas mouse
+
+    </div>
+
+
+    <!-- =================================
+         MOBILE INTERACTION BUTTON
+    ================================== -->
+    <button
+      id="mobile-interact"
+      type="button"
+      aria-label="Berinteraksi"
+    >
+
+      <strong>E</strong>
+
+      <span>INTERAKSI</span>
+
+    </button>
+
+  </div>
+
+
+  <!-- =================================
+       START SCREEN
+  ================================== -->
+  <div id="start-screen" class="screen">
+
+    <div class="modal">
+
+      <div class="brand">
+        THE OLD CITY MUSEUM
+      </div>
+
+      <h1>Museum Escape</h1>
+
+      <p>
+        Kamu terkunci di museum tua. Temukan tiga artefak,
+        kumpulkan petunjuk, pecahkan kode panel keamanan,
+        lalu keluar dari museum.
+      </p>
+
+      <p>
+        <b>Kontrol PC:</b>
+        WASD untuk bergerak, mouse untuk melihat,
+        dan E untuk berinteraksi.
+      </p>
+
+      <p class="mobile-instruction">
+        <b>Kontrol Mobile:</b>
+        Gunakan joystick di sebelah kiri untuk bergerak,
+        geser layar sebelah kanan untuk melihat,
+        dan tombol E untuk berinteraksi.
+      </p>
+
+      <button id="start-button" type="button">
+        MULAI PERMAINAN
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =================================
+       PUZZLE SCREEN
+  ================================== -->
+  <div id="puzzle-screen" class="screen hidden">
+
+    <div id="puzzle-content" class="modal puzzle-modal"></div>
+
+  </div>
+
+
+  <!-- =================================
+       MESSAGE
+  ================================== -->
+  <div id="message" class="panel hidden"></div>
+
+
+  <!-- =================================
+       ORIENTATION CHECK
+  ================================== -->
+  <script>
+
+    function checkOrientation() {
+
+      const rotateScreen = document.getElementById("rotate-screen");
+
+      const isMobile = window.matchMedia(
+        "(max-width: 900px)"
+      ).matches;
+
+      const isPortrait = window.matchMedia(
+        "(orientation: portrait)"
+      ).matches;
+
+      if (isMobile && isPortrait) {
+
+        rotateScreen.style.display = "flex";
+
+      } else {
+
+        rotateScreen.style.display = "none";
+
+      }
+
+    }
+
+    window.addEventListener("resize", checkOrientation);
+
+    window.addEventListener("orientationchange", checkOrientation);
+
+    checkOrientation();
+
+  </script>
+
+
+  <!-- =================================
+       MAIN JAVASCRIPT
+  ================================== -->
+  <script type="module" src="./js/main.js"></script>
+
+</body>
+
+</html>
