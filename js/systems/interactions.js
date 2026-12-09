@@ -41,16 +41,18 @@ export function createInteractionSystem({
   const mobileInteract = document.getElementById("mobile-interact");
 
   if (mobileInteract) {
-    mobileInteract.addEventListener("pointerdown", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
+    mobileInteract.addEventListener(
+      "pointerdown",
+      (event) => {
+        event.preventDefault();
+        event.stopPropagation();
 
-      if (gameManager.isOpen() || ui.isPuzzleOpen()) {
-        return;
-      }
+        if (gameManager.isOpen() || ui.isPuzzleOpen()) return;
 
-      interact();
-    });
+        interact();
+      },
+      { passive: false },
+    );
   }
 
   // =====================================
